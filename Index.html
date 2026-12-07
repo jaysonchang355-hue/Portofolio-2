@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portofolio Siswa | Jayson Chang</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+    crossorigin="anonymous">
+
+  <style>
+    :root {
+      color-scheme: light;
+      --base: #F6F8FB;
+      --surface: #FFFFFF;
+      --primary: #142D4E;
+      --heading: #142D4E;
+      --secondary: #2A9D8F;
+      --secondary-text: #21877D;
+      --accent: #F4A261;
+      --text: #263445;
+      --muted: #6C7785;
+      --border: #E7EDF2;
+      --navbar-bg: rgba(246, 248, 251, .96);
+    }
+
+    body[data-theme="dark"] {
+      color-scheme: dark;
+      --base: #0B1523;
+      --surface: #132338;
+      --heading: #EAF2FA;
+      --secondary-text: #63D5C5;
+      --text: #E4ECF4;
+      --muted: #B7C4D2;
+      --border: #2A3B50;
+      --navbar-bg: rgba(11, 21, 35, .96);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--base);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      transition: background-color .25s ease, color .25s ease;
+    }
+
+    .text-primary-custom { color: var(--heading) !important; }
+    .text-secondary-custom { color: var(--secondary-text) !important; }
+    .text-secondary { color: var(--muted) !important; }
+    .bg-primary-custom { background: var(--primary) !important; }
+    .bg-secondary-custom { background: var(--secondary) !important; }
+    .bg-accent-custom { background: var(--accent) !important; }
+    .bg-white { background-color: var(--surface) !important; }
+
+    .navbar {
+      background: var(--navbar-bg);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 13px;
+      background: var(--primary);
+      color: white;
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+
+    .navbar .nav-link {
+      color: var(--heading);
+      font-weight: 600;
+      padding: .55rem .85rem;
+    }
+
+    .navbar .nav-link:hover { color: var(--secondary-text); }
+    .theme-toggle { white-space: nowrap; }
+
+    .hero {
+      padding: 5.5rem 0 4.5rem;
+      background:
+        radial-gradient(circle at 85% 18%, rgba(42,157,143,.13), transparent 25%),
+        radial-gradient(circle at 8% 85%, rgba(244,162,97,.15), transparent 22%),
+        var(--base);
+    }
+
+    body[data-theme="dark"] .hero {
+      background:
+        radial-gradient(circle at 85% 18%, rgba(42,157,143,.16), transparent 25%),
+        radial-gradient(circle at 8% 85%, rgba(244,162,97,.10), transparent 22%),
+        var(--base);
+    }
+
+    .eyebrow {
+      color: var(--secondary-text);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      color: var(--heading);
+      font-size: clamp(2.5rem, 6vw, 4.7rem);
+      font-weight: 800;
+      letter-spacing: -.055em;
+      line-height: 1.04;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: 0 22px 55px rgba(20,45,78,.10);
+      overflow: hidden;
+    }
+
+    .hero-photo {
+      width: 100%;
+      height: 310px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .section-space { padding: 5rem 0; }
+
+    .section-title {
+      color: var(--heading);
+      font-weight: 800;
+      letter-spacing: -.035em;
+    }
+
+    .section-kicker {
+      color: var(--secondary-text);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .soft-card {
+      height: 100%;
+      padding: 1.6rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      box-shadow: 0 10px 30px rgba(20,45,78,.045);
+    }
+
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: rgba(42,157,143,.12);
+      color: var(--secondary-text);
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: .4rem .75rem;
+      margin: .2rem .15rem .2rem 0;
+      border-radius: 50rem;
+      background: rgba(42,157,143,.11);
+      color: var(--secondary-text);
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    .project-card {
+      height: 100%;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      background: var(--surface);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 35px rgba(20,45,78,.10);
+    }
+
+    .project-top {
+      min-height: 145px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      background: var(--primary);
+      font-size: 2.2rem;
+      font-weight: 800;
+    }
+
+    .project-top.teal { background: var(--secondary); }
+    .project-top.orange { background: var(--accent); color: var(--primary); }
+
+    body[data-theme="dark"] .badge.text-bg-light {
+      color: var(--text) !important;
+      background: #263B52 !important;
+    }
+
+    .btn-accent {
+      color: var(--primary);
+      background: var(--accent);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .btn-accent:hover {
+      color: var(--primary);
+      background: #f7b477;
+      border-color: #f7b477;
+    }
+
+    .btn-outline-custom {
+      border: 1px solid var(--heading);
+      color: var(--heading);
+      font-weight: 700;
+    }
+
+    .btn-outline-custom:hover {
+      color: white;
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .contact-panel {
+      color: white;
+      background: var(--primary);
+      border-radius: 24px;
+      padding: clamp(1.5rem, 4vw, 3rem);
+    }
+
+    .contact-link {
+      color: white;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-link:hover { color: var(--accent); }
+
+    footer {
+      color: #dbe5ef;
+      background: #0d2038;
+    }
+
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    section { scroll-margin-top: 85px; }
+
+    @media (max-width: 575.98px) {
+      .hero { padding: 4rem 0 3rem; }
+      .hero-photo { height: 230px; }
+      .section-space { padding: 3.5rem 0; }
+      .navbar .nav-link { padding: .4rem .55rem; font-size: .9rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar sticky-top">
+    <div class="container py-2 d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-primary-custom m-0" href="#home">
+        <span class="brand-mark">NP</span>
+        <span>PORTOFOLIO<span class="text-secondary-custom">.</span></span>
+      </a>
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <div class="nav gap-1">
+          <a class="nav-link" href="#home">Home</a>
+          <a class="nav-link" href="#research">Research</a>
+          <a class="nav-link" href="#teaching">Teaching</a>
+          <a class="nav-link" href="#portfolio">Portfolio</a>
+          <a class="nav-link" href="#contact">Contact</a>
+        </div>
+        <button id="themeToggle" class="btn btn-outline-custom btn-sm theme-toggle d-inline-flex align-items-center gap-2"
+                type="button" aria-label="Aktifkan mode gelap" aria-pressed="false">
+          <span id="themeIcon" aria-hidden="true">☾</span>
+          <span id="themeLabel">Mode gelap</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+  <header id="home" class="hero">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <p class="eyebrow mb-3">Student profile • Learning • Creating</p>
+          <h1 class="hero-title mb-4">Halo, saya<br><span class="text-secondary-custom">Jayson Chang.</span></h1>
+          <p class="lead text-secondary mb-4">
+            Saya seorang pelajar yang tertarik pada teknologi, pemrograman, dan membangun game
+            Website ini menjadi ruang untuk memperkenalkan minat, proses belajar, dan karya saya.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="#portfolio" class="btn btn-accent btn-lg px-4">Lihat Karya</a>
+            <a href="#contact" class="btn btn-outline-custom btn-lg px-4">Hubungi Saya</a>
+          </div>
+          <p class="small text-secondary mt-4 mb-0">Pelajar · Coding gamer · Progamer</p>
+        </div>
+        <div class="col-lg-5">
+          <div class="hero-card p-2">
+            <img class="hero-photo rounded-4"
+              src="WhatsApp Image 2024-06-05 at 15.30.47.jpg"
+              alt="Meja kerja dan laptop untuk belajar teknologi">
+            <div class="p-3 p-md-4">
+              <p class="eyebrow mb-1">Currently learning</p>
+              <h2 class="h5 fw-bold text-primary-custom mb-2">Web Development & Programming</h2>
+              <p class="text-secondary small mb-0">Membangun pemahaman melalui latihan, eksplorasi, dan proyek sederhana.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <section id="research" class="section-space">
+    <div class="container">
+      <div class="row align-items-end mb-4 g-3">
+        <div class="col-md-8">
+          <p class="section-kicker mb-2">02 / Research</p>
+          <h2 class="section-title display-6 mb-2">Minat & Eksplorasi</h2>
+          <p class="text-secondary mb-0">Topik yang ingin saya pelajari lebih dalam dan kembangkan secara bertahap.</p>
+        </div>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <article class="soft-card">
+            <div class="icon-box mb-3">{ }</div>
+            <h3 class="h5 fw-bold text-primary-custom">Web Development</h3>
+            <p class="text-secondary mb-0">Mengenal cara membangun halaman web menggunakan HTML, CSS, dan framework Bootstrap.</p>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="soft-card">
+            <div class="icon-box mb-3">&lt;/&gt;</div>
+            <h3 class="h5 fw-bold text-primary-custom">Programming Logic</h3>
+            <p class="text-secondary mb-0">Melatih logika, pemecahan masalah, dan dasar pemrograman melalui latihan C++.</p>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="soft-card">
+            <div class="icon-box mb-3">✦</div>
+            <h3 class="h5 fw-bold text-primary-custom">Digital Creativity</h3>
+            <p class="text-secondary mb-0">Mengeksplorasi ide, desain antarmuka, dan cara menyampaikan informasi secara menarik.</p>
+          </article>
+        </div>
+      </div>
+      <div class="mt-4">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">Bootstrap</span>
+        <span class="tag">C++</span>
+        <span class="tag">Problem Solving</span>
+      </div>
+    </div>
+  </section>
+  <section id="teaching" class="section-space bg-white">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-5">
+          <p class="section-kicker mb-2">03 / Teaching</p>
+          <h2 class="section-title display-6 mb-3">Belajar lalu berbagi.</h2>
+          <p class="text-secondary mb-0">
+            Saya percaya pemahaman akan semakin kuat ketika kita mencoba menjelaskan kembali.
+            Bagian ini berisi topik dan catatan belajar yang dapat dibagikan kepada teman.
+          </p>
+        </div>
+        <div class="col-lg-7">
+          <div class="soft-card">
+            <div class="d-flex gap-3 mb-4">
+              <div class="icon-box flex-shrink-0">01</div>
+              <div>
+                <h3 class="h5 fw-bold text-primary-custom mb-1">Dasar HTML</h3>
+                <p class="text-secondary mb-0">Struktur dokumen, heading, paragraf, gambar, tautan, dan daftar.</p>
+              </div>
+            </div>
+            <div class="d-flex gap-3 mb-4">
+              <div class="icon-box flex-shrink-0">02</div>
+              <div>
+                <h3 class="h5 fw-bold text-primary-custom mb-1">Dasar CSS & Bootstrap</h3>
+                <p class="text-secondary mb-0">Warna, tipografi, spacing, grid, card, dan desain responsif.</p>
+              </div>
+            </div>
+            <div class="d-flex gap-3">
+              <div class="icon-box flex-shrink-0">03</div>
+              <div>
+                <h3 class="h5 fw-bold text-primary-custom mb-1">Logika C++</h3>
+                <p class="text-secondary mb-0">Variabel, kondisi, perulangan, array, dan program sederhana.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="portfolio" class="section-space">
+    <div class="container">
+      <div class="mb-4">
+        <p class="section-kicker mb-2">04 / Portfolio</p>
+        <h2 class="section-title display-6 mb-2">Latihan & Karya</h2>
+        <p class="text-secondary mb-0">Contoh proyek pembelajaran. Sesuaikan judul dan deskripsi dengan karya yang benar-benar kamu buat.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <article class="project-card">
+            <div class="project-top">&lt;WEB&gt;</div>
+            <div class="p-4">
+              <span class="badge rounded-pill text-bg-light mb-2">HTML · CSS</span>
+              <h3 class="h5 fw-bold text-primary-custom">Website Wisata Surabaya</h3>
+              <p class="text-secondary small mb-0">Halaman informasi wisata dengan gambar, deskripsi, daftar kelebihan, dan tautan referensi.</p>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="project-card">
+            <div class="project-top teal">C++</div>
+            <div class="p-4">
+              <span class="badge rounded-pill text-bg-light mb-2">C++ · Array</span>
+              <h3 class="h5 fw-bold text-primary-custom">Program Kasir Sederhana</h3>
+              <p class="text-secondary small mb-0">Latihan input barang, menghitung total belanja, dan memproses pembayaran.</p>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="project-card">
+            <div class="project-top orange">QUIZ</div>
+            <div class="p-4">
+              <span class="badge rounded-pill text-bg-light mb-2">C++ · Loop</span>
+              <h3 class="h5 fw-bold text-primary-custom">Program Kuis</h3>
+              <p class="text-secondary small mb-0">Latihan array dua dimensi, pemeriksaan jawaban, dan perhitungan skor.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="contact" class="section-space bg-white">
+    <div class="container">
+      <div class="contact-panel">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-7">
+            <p class="eyebrow mb-2" style="color: var(--accent);">05 / Contact</p>
+            <h2 class="display-6 fw-bold mb-3">Mari terhubung.</h2>
+            <p class="text-white-50 mb-0">Punya pertanyaan, ide, atau ingin berdiskusi tentang teknologi dan pembelajaran? Hubungi saya melalui kontak berikut.</p>
+          </div>
+          <div class="col-lg-5">
+            <div class="d-grid gap-3">
+              <a class="contact-link" href="mailto:Jaysonchang355@gmail.com">✉ &nbsp; Jaysonchang355@gmail.com</a>
+              <a class="contact-link" href="https://www.linkedin.com/in/jaysonchang/" target="_blank" rel="noopener">in &nbsp; LinkedIn: jaysonchang</a>
+              <a class="contact-link" href="https://github.com/jaysonchang" target="_blank" rel="noopener">⌘ &nbsp; GitHub: jaysonchang</a>
+              <a class="contact-link" href="https://skkkmalang.sch.id/" target="_blank" rel="noopener">↗ &nbsp; Website Sekolah Kalam Kudus Malang</a>
+            </div>
+            <p class="small text-white-50 mt-4 mb-0">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <p class="small mb-0">© 2026 jayson Chang. Student Portfolio.</p>
+      <a class="small" href="#home">Kembali ke atas ↑</a>
+    </div>
+  </footer>
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
+    const body = document.body;
+
+    const savedTheme = localStorage.getItem("portfolio-theme");
+    if (savedTheme === "dark" || savedTheme === "light") {
+      body.dataset.theme = savedTheme;
+    } else {
+      body.dataset.theme = "light";
+    }
+
+    function updateThemeButton() {
+      const isDark = body.dataset.theme === "dark";
+
+      themeIcon.textContent = isDark ? "☀" : "☾";
+      themeLabel.textContent = isDark ? "Mode terang" : "Mode gelap";
+      themeToggle.setAttribute("aria-label", isDark ? "Aktifkan mode terang" : "Aktifkan mode gelap");
+      themeToggle.setAttribute("aria-pressed", isDark);
+    }
+
+    themeToggle.addEventListener("click", function () {
+      const nextTheme = body.dataset.theme === "dark" ? "light" : "dark";
+      body.dataset.theme = nextTheme;
+      localStorage.setItem("portfolio-theme", nextTheme);
+      updateThemeButton();
+    });
+    updateThemeButton();
+  </script>
+</body>
+</html>
